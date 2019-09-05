@@ -3,7 +3,7 @@ After running several years, the GC log file size of Kafka maybe becomes very la
 -rw-r--r-- 1 root     root    16G Sep  3 14:44 /var/log/kafka/kafkaServer-gc.log
 ```
 
-This is because of Contrail uses Kafka version 0.9.0.1 and even in R5.1 we also use the same version for Kafka. And there is a bug in this version. Please check the following link. [Kafka default -Xloggc settings should include GC log rotation flags](https://issues.apache.org/jira/browse/KAFKA-3754)
+This is because of Contrail using Kafka version 0.9.0.1 and even in R5.1 it also uses the same version for Kafka. And there is a bug in this version. Please check the following link. [Kafka default -Xloggc settings should include GC log rotation flags](https://issues.apache.org/jira/browse/KAFKA-3754)
 
 
 We can modify the \.\/kafka/bin/kafka-run-class.sh file by adding three rotation parameters.
