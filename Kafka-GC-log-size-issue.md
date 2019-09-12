@@ -8,11 +8,11 @@ This is because of Contrail using Kafka version 0.9.0.1 and even in R5.1 it also
 
 We can modify the \.\/kafka/bin/kafka-run-class.sh file by adding three rotation parameters.
 ```
-# GC options`
-GC_FILE_SUFFIX='-gc.log'`
-GC_LOG_FILE_NAME=''`
-if [ "x$GC_LOG_ENABLED" = "xtrue" ]; then`
-  GC_LOG_FILE_NAME=$DAEMON_NAME$GC_FILE_SUFFIX`
+# GC options
+GC_FILE_SUFFIX='-gc.log'
+GC_LOG_FILE_NAME=''
+if [ "x$GC_LOG_ENABLED" = "xtrue" ]; then
+  GC_LOG_FILE_NAME=$DAEMON_NAME$GC_FILE_SUFFIX
   KAFKA_GC_LOG_OPTS="-Xloggc:$LOG_DIR/$GC_LOG_FILE_NAME -verbose:gc -XX:+PrintGCDetails 
                       -XX:+PrintGCDateStamps -XX:+PrintGCTimeStamps
                       -XX:+UseGCLogFileRotation -XX:NumberOfGCLogFiles=10 -XX:GCLogFileSize=100M" <<<  
